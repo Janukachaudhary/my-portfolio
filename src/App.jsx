@@ -350,3 +350,63 @@ const RoboStickersLayer = ({ darkMode = true, cursorPos = { x: -500, y: -500 } }
     </div>
   );
 };
+const WelcomeIntroOverlay = ({ darkMode, onComplete }) => {
+  const [fadingOut, setFadingOut] = useState(false);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setFadingOut(true), 1700);
+    const doneTimer = setTimeout(() => onComplete(), 2250);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
+    };
+  }, [onComplete]);
+   const letters = ['W', 'E', 'L', 'C', 'O', 'M', 'E'];
+
+  return (
+    <div
+      onClick={() => {
+        setFadingOut(true);
+        setTimeout(() => onComplete(), 350);
+      }}
+      role="dialog"
+      aria-label="Welcome"
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center cursor-pointer select-none transition-all duration-500 ${
+        fadingOut ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
+      } ${darkMode ? 'bg-zinc-950' : 'bg-[#FDF8E7]'}`}
+    >
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute w-80 h-32 rounded-full blur-3xl animate-pulse-glow ${
+          darkMode ? 'bg-emerald-500/20' : 'bg-amber-400/25'
+        }`}
+      />
+       <h1
+        aria-label="WELCOME"
+        className="relative font-welcome-display text-4xl sm:text-6xl font-bold uppercase flex items-center justify-center"
+      >
+        {letters.map((char, idx) => (
+          <span
+            key={idx}
+            style={{ animationDelay: `${idx * 75}ms` }}
+            className={`inline-block animate-welcome-letter bg-clip-text text-transparent ${
+              darkMode
+                ? 'bg-linear-to-b from-white via-zinc-100 to-emerald-300'
+                : 'bg-linear-to-b from-stone-900 via-stone-800 to-amber-700'
+            }`}
+          >
+            {char}
+          </span>
+        ))}
+      </h1>
+   <div
+        aria-hidden="true"
+        className={`mt-4 h-2px rounded-full animate-welcome-line ${
+          darkMode
+            ? 'bg-linear-to-r from-transparent via-emerald-400 to-transparent'
+            : 'bg-linear-to-r from-transparent via-amber-500 to-transparent'
+        }`}
+      />
+    </div>
+  );
+};
