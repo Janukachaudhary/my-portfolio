@@ -2318,3 +2318,139 @@ const navLinks = [
           <ArrowUp className="w-5 h-5 stroke-[2.5]" />
         </button>
       )}
+
+            {/* ==================================================================== */}
+      {/* INTERACTIVE PROJECT CASE STUDY MODAL                                 */}
+      {/* ==================================================================== */}
+      {selectedProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-project-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in-up"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className={`relative w-full max-w-2xl rounded-2xl border p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto ${
+              darkMode ? 'bg-zinc-900 border-zinc-800 text-zinc-100' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-800/70">
+              <div>
+                <span
+                  className={`inline-block px-3 py-1 rounded-full text-xs font-semibold border mb-2 ${selectedProject.badgeColor}`}
+                >
+                  {selectedProject.category}
+                </span>
+                <h3 id="modal-project-title" className="text-2xl font-bold">
+                  {selectedProject.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
+                className={`p-2 rounded-xl border transition-colors ${
+                  darkMode
+                    ? 'bg-zinc-800 border-zinc-700 text-zinc-300 hover:text-white'
+                    : 'bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-5 py-5">
+              <p className={`text-sm sm:text-base leading-relaxed ${theme.textMuted}`}>
+                {selectedProject.tagline}
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div
+                  className={`p-4 rounded-xl border ${
+                    darkMode ? 'bg-zinc-950/70 border-zinc-800' : 'bg-slate-50 border-slate-200'
+                  }`}
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+                    The Challenge
+                  </h4>
+                  <p className={`text-xs sm:text-sm leading-relaxed ${theme.textMuted}`}>
+                    {selectedProject.problem}
+                  </p>
+                </div>
+
+                <div
+                  className={`p-4 rounded-xl border ${
+                    darkMode ? 'bg-zinc-950/70 border-zinc-800' : 'bg-slate-50 border-slate-200'
+                  }`}
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1.5">
+                    The Architecture
+                  </h4>
+                  <p className={`text-xs sm:text-sm leading-relaxed ${theme.textMuted}`}>
+                    {selectedProject.solution}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-sm font-bold mb-2.5">Key Engineering Highlights</h4>
+                <ul className="space-y-2">
+                  {selectedProject.highlights.map((point, index) => (
+                    <li key={index} className="flex items-start gap-2.5 text-sm">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span className={theme.textMuted}>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-sm font-bold mb-2">Technologies Used</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.tech.map((t) => (
+                    <span
+                      key={t}
+                      className={`px-3 py-1 rounded-lg text-xs font-medium border ${
+                        darkMode
+                          ? 'bg-zinc-800 border-zinc-700 text-zinc-200'
+                          : 'bg-slate-100 border-slate-200 text-slate-800'
+                      }`}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-zinc-800/70">
+              <a
+                href={selectedProject.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${
+                  darkMode
+                    ? 'bg-zinc-800 border-zinc-700 text-zinc-100 hover:bg-zinc-700'
+                    : 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200'
+                }`}
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>View Source</span>
+              </a>
+              <a
+                href={selectedProject.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 hover:from-emerald-400 hover:to-cyan-400 transition-all"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Launch Live Demo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
