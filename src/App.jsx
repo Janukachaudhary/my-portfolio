@@ -1762,3 +1762,514 @@ const navLinks = [
           </div>
         </section>
 
+        {/* ================================================================== */}
+        {/* 3. FEATURED PROJECTS SECTION                                       */}
+        {/* ================================================================== */}
+        <section id="projects" className="py-20 sm:py-24 scroll-mt-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Section Heading & Filter Controls */}
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Selected Work</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                  Featured Projects
+                </h2>
+              </div>
+
+              {/* Category Filter Pills */}
+              <div
+                role="tablist"
+                aria-label="Filter projects by category"
+                className={`inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl border ${
+                  darkMode ? 'bg-zinc-900/90 border-zinc-800' : 'bg-slate-100 border-slate-200'
+                }`}
+              >
+                {filterCategories.map((category) => {
+                  const isActive = activeFilter === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveFilter(category)}
+                      className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+                        isActive
+                          ? 'bg-emerald-500 text-zinc-950 shadow-sm font-semibold scale-[1.02]'
+                          : darkMode
+                          ? 'text-zinc-400 hover:text-zinc-100'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
+            </Reveal>
+
+            {/* Projects Grid */}
+            <div key={activeFilter} className="grid md:grid-cols-2 gap-7">
+              {filteredProjects.map((project, index) => (
+                <Reveal
+                  key={project.id}
+                  delay={index * 110}
+                  className="h-full"
+                >
+                  <InteractiveTiltCard darkMode={darkMode} className="h-full">
+                    <article
+                      className={`shimmer-card group h-full rounded-2xl border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${theme.bgSurface} ${theme.bgCardHover}`}
+                    >
+                    <div>
+                      {/* Visual Preview Banner */}
+                      <div
+                        className={`relative h-48 p-6 flex flex-col justify-between bg-gradient-to-br ${project.accentGradient} border-b ${
+                          darkMode ? 'border-zinc-800/80' : 'border-slate-200/80'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-semibold border ${project.badgeColor}`}
+                          >
+                            {project.category}
+                          </span>
+                          <span
+                            className={`text-xs font-mono px-2.5 py-1 rounded-md backdrop-blur-sm ${
+                              darkMode ? 'bg-zinc-950/60 text-zinc-300' : 'bg-white/80 text-slate-700'
+                            }`}
+                          >
+                            {project.metrics}
+                          </span>
+                        </div>
+
+                        {/* Stylized UI Wireframe Preview */}
+                        <div
+                          className={`mt-4 rounded-xl border p-3.5 backdrop-blur-md transition-transform duration-300 group-hover:scale-[1.02] ${
+                            darkMode
+                              ? 'bg-zinc-950/75 border-zinc-800/90'
+                              : 'bg-white/90 border-slate-200/90'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 mb-2.5">
+                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                            <div className="h-2 w-24 rounded bg-emerald-400/30" />
+                            <div className="ml-auto h-2 w-12 rounded bg-cyan-400/30" />
+                          </div>
+                          <div className="grid grid-cols-3 gap-2">
+                            <div className="h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/20" />
+                            <div className="h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/20" />
+                            <div className="h-8 rounded-lg bg-teal-500/15 border border-teal-500/20" />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Card Body */}
+                      <div className="p-6 space-y-4">
+                        <div>
+                          <h3 className="text-xl font-bold group-hover:text-emerald-400 transition-colors">
+                            {project.title}
+                          </h3>
+                          <p className={`text-sm mt-1 leading-relaxed ${theme.textMuted}`}>
+                            {project.tagline}
+                          </p>
+                        </div>
+
+                        {/* Tech Stack Badges */}
+                        <div className="flex flex-wrap gap-2">
+                          {project.tech.map((item) => (
+                            <span
+                              key={item}
+                              className={`px-2.5 py-1 rounded-md text-xs font-medium border ${
+                                darkMode
+                                  ? 'bg-zinc-800/70 border-zinc-700/70 text-zinc-300'
+                                  : 'bg-slate-100 border-slate-200 text-slate-700'
+                              }`}
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card Footer Actions */}
+                    <div
+                      className={`px-6 py-4 border-t flex items-center justify-between gap-3 ${
+                        darkMode ? 'border-zinc-800/80 bg-zinc-900/40' : 'border-slate-100 bg-slate-50/50'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                      >
+                        <Eye className="w-4 h-4" />
+                        <span>Case Study</span>
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Source code for ${project.title}`}
+                          className={`p-2 rounded-lg border transition-colors ${
+                            darkMode
+                              ? 'border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700'
+                              : 'border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                          }`}
+                        >
+                          <FolderGit2 className="w-4 h-4" />
+                        </a>
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Live demo for ${project.title}`}
+                          className={`p-2 rounded-lg border transition-colors ${
+                            darkMode
+                              ? 'border-zinc-800 text-zinc-400 hover:text-cyan-400 hover:border-cyan-500/40'
+                              : 'border-slate-200 text-slate-600 hover:text-cyan-600 hover:border-cyan-400'
+                          }`}
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                  </InteractiveTiltCard>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+              {/* ================================================================== */}
+        {/* 4. TECH STACK & SKILLS SECTION                                     */}
+        {/* ================================================================== */}
+        <section id="skills" className="py-16 sm:py-20 scroll-mt-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Reveal className="mb-10">
+              <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-1.5">
+                <Layers className="w-3.5 h-3.5" />
+                <span>Toolkit</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                Tech Stack
+              </h2>
+            </Reveal>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {SKILL_CATEGORIES.map((group, idx) => {
+                const IconComponent = group.icon;
+                return (
+                  <Reveal key={group.title} delay={idx * 100} className="h-full">
+                    <div
+                      className={`h-full rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${theme.bgSurface} ${theme.bgCardHover}`}
+                    >
+                      <div className="flex items-center gap-3 mb-5">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        <h3 className="font-bold text-lg">{group.title}</h3>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        {group.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className={`px-3 py-1.5 rounded-xl border text-xs font-medium transition-transform duration-200 hover:-translate-y-0.5 ${
+                              darkMode
+                                ? 'bg-zinc-950/70 border-zinc-800 text-zinc-200 hover:border-emerald-500/40'
+                                : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-400'
+                            }`}
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================== */}
+        {/* 5. ABOUT & JOURNEY SECTION                                         */}
+        {/* ================================================================== */}
+        <section id="about" className="py-16 sm:py-20 scroll-mt-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              {/* Left Column: Concise Bio */}
+              <Reveal direction="right" className="lg:col-span-5 space-y-4">
+                <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold tracking-wider uppercase">
+                  <Terminal className="w-3.5 h-3.5" />
+                  <span>About</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                  Design Precision Meets Clean Code
+                </h2>
+                <p className={`text-base leading-relaxed ${theme.textMuted}`}>
+                  Combining full-stack coding (React.js, Node.js, Python) with graphic design, Photoshop, Figma, and video editing to ship complete digital experiences.
+                </p>
+
+                <div className="flex flex-wrap gap-2.5 pt-2">
+                  <span
+                    className={`px-3.5 py-2 rounded-xl border text-xs font-semibold ${
+                      darkMode ? 'bg-zinc-900/70 border-zinc-800 text-emerald-400' : 'bg-white border-slate-200 text-emerald-700'
+                    }`}
+                  >
+                    ⚡ React.js, Node &amp; Python
+                  </span>
+                  <span
+                    className={`px-3.5 py-2 rounded-xl border text-xs font-semibold ${
+                      darkMode ? 'bg-zinc-900/70 border-zinc-800 text-cyan-400' : 'bg-white border-slate-200 text-cyan-700'
+                    }`}
+                  >
+                    🎬 Graphic Design &amp; Video
+                  </span>
+                </div>
+              </Reveal>
+
+              {/* Right Column: Compact Milestones */}
+              <Reveal direction="left" delay={120} className="lg:col-span-7">
+                <div className={`rounded-2xl border p-6 space-y-5 ${theme.bgSurface}`}>
+                  <div className="space-y-5 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-emerald-500 before:via-cyan-500 before:to-transparent">
+                    {/* Item 1 */}
+                    <div className="relative pl-11 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <div className="absolute left-0 top-0.5 w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <Code2 className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-base">Web Development &amp; Scripting</h4>
+                        <p className={`text-xs ${theme.textMuted}`}>React.js, JavaScript, HTML, Node.js &amp; Python</p>
+                      </div>
+                      <span className="text-xs font-mono text-emerald-400 shrink-0">Present</span>
+                    </div>
+
+                    {/* Item 2 */}
+                    <div className="relative pl-11 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <div className="absolute left-0 top-0.5 w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <Briefcase className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-base">UI/UX, Graphic Design &amp; Video Editing</h4>
+                        <p className={`text-xs ${theme.textMuted}`}>Figma prototypes, Adobe Photoshop visuals &amp; video edits</p>
+                      </div>
+                      <span className="text-xs font-mono text-cyan-400 shrink-0">Creative</span>
+                    </div>
+
+                    {/* Item 3 */}
+                    <div className="relative pl-11 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <div className="absolute left-0 top-0.5 w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400">
+                        <GraduationCap className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-base">Bachelor&apos;s in Information Technology</h4>
+                        <p className={`text-xs ${theme.textMuted}`}>Web engineering, MySQL &amp; UI/UX fundamentals</p>
+                      </div>
+                      <span className="text-xs font-mono text-teal-400 shrink-0">Education</span>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================== */}
+        {/* 6. CONTACT SECTION                                                 */}
+        {/* ================================================================== */}
+        <section id="contact" className="py-16 sm:py-20 scroll-mt-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Reveal direction="scale">
+              <div className={`rounded-3xl border p-6 sm:p-10 ${theme.bgSurface}`}>
+                <div className="grid lg:grid-cols-12 gap-8 items-start">
+                  {/* Left Column: Direct Contact & One-Click Copy */}
+                  <div className="lg:col-span-5 space-y-5">
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold tracking-wider uppercase">
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Contact</span>
+                      </div>
+                      <h2 className="text-3xl font-bold tracking-tight">
+                        Let&apos;s Work Together
+                      </h2>
+                      <p className={`text-sm ${theme.textMuted}`}>
+                        Open to frontend roles and freelance UI builds.
+                      </p>
+                    </div>
+
+                    {/* One-Click Email Copy Box */}
+                    <div
+                      className={`p-4 rounded-2xl border space-y-3 ${
+                        darkMode
+                          ? 'bg-zinc-950/80 border-zinc-800'
+                          : 'bg-slate-50 border-slate-200'
+                      }`}
+                    >
+                      <span className={`text-xs font-medium uppercase tracking-wider ${theme.textSubtle}`}>
+                        Direct Email
+                      </span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-mono font-medium truncate">
+                          {contactEmail}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleCopyEmail}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-colors shrink-0"
+                        >
+                          {emailCopied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Copy Email</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Social Links */}
+                    <div className="space-y-2.5">
+                      <p className={`text-xs font-medium uppercase tracking-wider ${theme.textSubtle}`}>
+                        Connect Online
+                      </p>
+                      <div className="flex flex-wrap gap-3">
+                        <a
+                          href="https://github.com"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium transition-colors ${
+                            darkMode
+                              ? 'bg-zinc-950/60 border-zinc-800 hover:border-emerald-500/40 hover:text-emerald-400'
+                              : 'bg-white border-slate-200 hover:border-emerald-500 hover:text-emerald-600'
+                          }`}
+                        >
+                          <GithubIcon className="w-4 h-4" />
+                          <span>GitHub</span>
+                        </a>
+                        <a
+                          href="https://linkedin.com"
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium transition-colors ${
+                            darkMode
+                              ? 'bg-zinc-950/60 border-zinc-800 hover:border-cyan-500/40 hover:text-cyan-400'
+                              : 'bg-white border-slate-200 hover:border-cyan-500 hover:text-cyan-600'
+                          }`}
+                        >
+                          <LinkedinIcon className="w-4 h-4" />
+                          <span>LinkedIn</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Interactive Contact Form */}
+                  <div className="lg:col-span-7">
+                    <form onSubmit={handleFormSubmit} noValidate className="space-y-4">
+                      {formSubmitted && (
+                        <div
+                          role="alert"
+                          className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2.5"
+                        >
+                          <Check className="w-5 h-5 text-emerald-400 shrink-0" />
+                          <span>
+                            Thank you! Your message has been sent. I&apos;ll get back to you shortly.
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="name" className="block text-sm font-medium mb-1.5">
+                            Your Name <span className="text-emerald-400">*</span>
+                          </label>
+                          <input
+                            id="name"
+                            type="text"
+                            value={formData.name}
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                            placeholder="e.g., Aarav Sharma"
+                            className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${theme.inputBg}`}
+                          />
+                          {formErrors.name && (
+                            <p className="text-xs text-rose-400 mt-1.5">{formErrors.name}</p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label htmlFor="email" className="block text-sm font-medium mb-1.5">
+                            Email Address <span className="text-emerald-400">*</span>
+                          </label>
+                          <input
+                            id="email"
+                            type="email"
+                            value={formData.email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            placeholder="you@example.com"
+                            className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${theme.inputBg}`}
+                          />
+                          {formErrors.email && (
+                            <p className="text-xs text-rose-400 mt-1.5">{formErrors.email}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="subject" className="block text-sm font-medium mb-1.5">
+                          Subject
+                        </label>
+                        <input
+                          id="subject"
+                          type="text"
+                          value={formData.subject}
+                          onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                          placeholder="Frontend Role / Project Inquiry"
+                          className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${theme.inputBg}`}
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="message" className="block text-sm font-medium mb-1.5">
+                          Message <span className="text-emerald-400">*</span>
+                        </label>
+                        <textarea
+                          id="message"
+                          rows={4}
+                          value={formData.message}
+                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                          placeholder="Tell me about your team, timeline, or project goals..."
+                          className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors resize-none ${theme.inputBg}`}
+                        />
+                        {formErrors.message && (
+                          <p className="text-xs text-rose-400 mt-1.5">{formErrors.message}</p>
+                        )}
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 hover:from-emerald-400 hover:to-cyan-400 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5"
+                      >
+                        <Send className="w-4 h-4" />
+                        <span>Send Message</span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
